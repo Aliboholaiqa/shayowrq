@@ -289,6 +289,19 @@ p { margin: 0; }
 .biz-steps div { padding: .9rem 1.4rem; }
 .biz-steps b { display: block; font-family: var(--font-display); font-size: var(--step-1); }
 .biz-steps span { font-size: var(--step--1); opacity: .85; }
+.biz-own {
+  grid-column: 1 / -1; display: grid; grid-template-columns: 1.2fr .8fr; gap: 3rem; align-items: center;
+  margin-top: 1rem; padding-top: 2.5rem; border-top: 1px solid color-mix(in srgb, var(--on-red) 35%, transparent);
+}
+.biz-own h3 { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.3; }
+.biz-own p { margin-top: .6rem; }
+.biz-own ul { margin-top: 1.2rem; }
+.biz-own .btn { margin-top: 1.6rem; }
+.biz-terms { display: grid; gap: 1.2rem; }
+.biz-terms div { display: flex; align-items: center; gap: 1.1rem; }
+.biz-terms .v { font-family: var(--font-display); font-size: var(--step-4); line-height: 1; min-width: 4.2rem; text-align: center; }
+.biz-terms .u { font-size: var(--step--1); opacity: .9; line-height: 1.6; }
+.biz-terms .u b { display: block; font-size: var(--step-0); opacity: 1; }
 .biz-bg { position: absolute; inset-inline-end: -6rem; bottom: -8rem; width: 26rem; opacity: .14; pointer-events: none; }
 .biz-bg path { fill: var(--on-red); }
 
@@ -357,6 +370,7 @@ p { margin: 0; }
   .diff + .diff { border-top: 1px solid var(--line); }
   .biz-steps { border-inline-start: 0; border-top: 1px solid color-mix(in srgb, var(--on-red) 35%, transparent); }
   .biz-steps div { padding-inline: 0; }
+  .biz-own { grid-template-columns: 1fr; gap: 2rem; }
   .site-footer .meta { margin-inline-start: 0; }
 }
 @media (max-width: 520px) {
@@ -396,8 +410,8 @@ p { margin: 0; }
     <div class="wrap">
       <div>
         <span class="eyebrow">توليفات شاي</span>
-        <h1>لكل وقت<br><em>توليفة</em></h1>
-        <p class="lede">للإنسان مزاج معين في كل وقت: الصباح، العصاري، المساء. عملنا توليفة لكل مزاج.</p>
+        <h1>لكل وقت،<br><em>توليفة</em></h1>
+        <p class="lede">للإنسان مزاج معين في كل وقت: الصباح، العصاري، المساء.<br>عملنا لكل وقت توليفة تناسبه.</p>
         <div class="actions">
           <a class="btn btn-red" href="{{WA:السلام عليكم، أود طلب شاي من شاي وورق}}" target="_blank" rel="noopener">{{WAICON}}اطلب عبر واتساب</a>
           <a class="btn btn-line" href="#blends">تعرّف على التوليفات</a>
@@ -509,7 +523,7 @@ p { margin: 0; }
         <h2>توليفة خاصة باسم مشروعك</h2>
         <p>نختار الأوراق ونزن الزعفران ونوازن النكهة حتى نصل إلى توليفة تناسب ضيوفك وهوية مكانك. تُضاف رسوم الصنعة، ونتفق على التفاصيل والسعر في واتساب.</p>
         <ul aria-label="لمن هذه الخدمة">
-          <li>المقاهي</li><li>الفنادق</li><li>المكاتب والشركات</li><li>محلات الهدايا</li>
+          <li>المقاهي</li><li>الفنادق</li><li>المجالس العائلية</li><li>الطلبات الشخصية</li><li>المكاتب والشركات</li><li>محلات الهدايا</li>
         </ul>
         <a class="btn" href="{{WA:السلام عليكم، أود الاستفسار عن صناعة توليفة شاي خاصة لمشروعي}}" target="_blank" rel="noopener">{{WAICON}}اطلب توليفة خاصة</a>
       </div>
@@ -517,6 +531,20 @@ p { margin: 0; }
         <div><b>نسمع منك</b><span>ذوق ضيوفك، ووقت تقديم الشاي، والنكهة التي تريدها.</span></div>
         <div><b>نصنع ونجرّب</b><span>نوازن الأوراق والزعفران ونرسل لك عيّنة.</span></div>
         <div><b>نجهّز طلبك</b><span>بالكمية التي تحتاجها، وبالنكهة نفسها في كل مرة.</span></div>
+      </div>
+      <div class="biz-own">
+        <div>
+          <h3>توليفة خاصة بك</h3>
+          <p>لدينا الاستعداد لعمل توليفة خاصة بك، وتكون لك وحدك فقط في بيتك.</p>
+          <ul aria-label="خيارات التوليفة">
+            <li>خفيفة</li><li>متوسطة</li><li>ثقيلة</li><li>حاكم</li><li>بنكهة الهيل</li><li>بنكهة الحبق</li>
+          </ul>
+          <a class="btn" href="{{WA:السلام عليكم، أود عمل توليفة شاي خاصة بي}}" target="_blank" rel="noopener">{{WAICON}}اطلب توليفتك الخاصة</a>
+        </div>
+        <div class="biz-terms">
+          <div><span class="v">١٠٠</span><span class="u"><b>غرام تجربة</b>تتذوقها أولاً، ثم نتفق.</span></div>
+          <div><span class="v">٢</span><span class="u"><b>كيلو أقل كمية للطلب</b>بعد أن تعتمد التجربة.</span></div>
+        </div>
       </div>
     </div>
   </section>
