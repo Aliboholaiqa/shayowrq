@@ -74,14 +74,14 @@ style_start = body.index('<style>'); style_end = body.index('</style>') + len('<
 style = body[style_start:style_end].replace('body {\n  direction: rtl;', 'body {\n  margin: 0;\n  direction: rtl;', 1)
 fonts = '\n'.join(l for l in body[:style_start].splitlines() if 'fonts.g' in l)
 rest = body[style_end:].replace('<script>document.documentElement.lang="ar";document.documentElement.dir="rtl";</script>\n', '')
-SITE = 'https://shayowrq.com/'
-desc = 'شاي وورق: مشروع عائلي لتوليفات الشاي بالزعفران. أربع توليفات لكل مزاج ولكل وقت، والطلب عبر واتساب.'
+SITE = 'https://www.shayowrq.com/'
+desc = 'توليفات شاي أسود من شاي وورق: عمران، الأصدقاء، العصاري، الضحى. شاي بالزعفران بلا مرارة، وتوليفة خاصة على ذوقك لبيتك أو مقهاك. الطلب عبر واتساب.'
 head = f"""<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>شاي وورق | توليفات شاي بالزعفران</title>
+<title>شاي وورق | توليفات شاي أسود بالزعفران</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{SITE}">
 <meta name="theme-color" content="#F0CAA9">
@@ -91,18 +91,28 @@ head = f"""<!doctype html>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:site_name" content="شاي وورق">
-<meta property="og:title" content="شاي وورق | توليفات شاي بالزعفران">
+<meta property="og:title" content="شاي وورق | توليفات شاي أسود بالزعفران">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}">
 <meta property="og:image" content="{SITE}og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{{"@context":"https://schema.org","@graph":[
+ {{"@type":"Organization","@id":"{SITE}#org","name":"شاي وورق","alternateName":["Shayowrq","شاي ورق"],"url":"{SITE}","logo":"{SITE}apple-touch-icon.png","image":"{SITE}og-image.jpg",
+  "description":"مشروع عائلي لتوليفات الشاي الأسود بالزعفران، بدأ في البيت عام ٢٠١٨.","foundingDate":"2018","areaServed":{{"@type":"Country","name":"المملكة العربية السعودية"}},
+  "sameAs":["https://www.instagram.com/shayowrq/"],
+  "contactPoint":{{"@type":"ContactPoint","telephone":"+966507701166","contactType":"sales","availableLanguage":"ar"}},
+  "makesOffer":[{{"@type":"Offer","itemOffered":{{"@type":"Product","name":"شاي عمران","category":"توليفة شاي أسود"}}}},{{"@type":"Offer","itemOffered":{{"@type":"Product","name":"شاي الأصدقاء","category":"توليفة شاي أسود"}}}},{{"@type":"Offer","itemOffered":{{"@type":"Product","name":"شاي العصاري","category":"توليفة شاي أسود"}}}},{{"@type":"Offer","itemOffered":{{"@type":"Product","name":"شاي الضحى","category":"توليفة شاي أسود"}}}},{{"@type":"Offer","itemOffered":{{"@type":"Service","name":"توليفة شاي خاصة","description":"توليفة على ذوقك لبيتك أو مجلسك أو مقهاك، بعد تجربة ١٠٠ غرام."}}}}]}},
+ {{"@type":"WebSite","@id":"{SITE}#site","url":"{SITE}","name":"شاي وورق","alternateName":"Shayowrq","inLanguage":"ar","publisher":{{"@id":"{SITE}#org"}}}}
+]}}
+</script>
 {fonts}
 {style}
 </head>
 <body>"""
 (dist/'index.html').write_text(head + rest + '\n</body>\n</html>\n')
 (dist/'robots.txt').write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
-(dist/'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{SITE}</loc></url>\n</urlset>\n')
+(dist/'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{SITE}</loc><lastmod>{__import__('datetime').date.today().isoformat()}</lastmod></url>\n</urlset>\n')
 print('dist ok')
